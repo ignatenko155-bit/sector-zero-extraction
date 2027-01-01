@@ -1,0 +1,23 @@
+# Зависимости и сборка
+node_modules
+dist
+dist-ssr
+
+# Локальные файлы окружения
+*.local
+.env
+.env.*
+!.env.example
+
+# Логи и кэши
+*.log
+npm-debug.log*
+.vite
+*.tsbuildinfo
+
+# Редакторы и ОС
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

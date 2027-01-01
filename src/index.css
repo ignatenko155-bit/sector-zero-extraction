@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  --color-void: #06090c;
+  --color-panel: #0b1117;
+  --color-panel-2: #101922;
+  --color-edge: #1b2a35;
+  --color-edge-2: #294556;
+  --color-fog: #8198a8;
+  --color-fog-2: #bccbd7;
+  --color-acid: #c8f751;
+  --color-signal: #3ddc97;
+  --color-amber: #f5b942;
+  --color-danger: #fb6b7a;
+  --color-sky: #56c8f5;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-void);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-void);
+    color: #e6eef5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(200, 247, 81, 0.3);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(136, 170, 192, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(136, 170, 192, 0.055) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .app-glow {
+    background:
+      radial-gradient(900px 430px at 12% -8%, rgba(200, 247, 81, 0.09), transparent 62%),
+      radial-gradient(820px 480px at 100% 0%, rgba(86, 200, 245, 0.07), transparent 58%);
+  }
+
+  /* Сетка предметов: размер клетки фиксирован, ширина — по числу столбцов. */
+  .grid-board {
+    --grid-cell: 44px;
+    width: calc(var(--grid-cols, 4) * var(--grid-cell));
+    max-width: 100%;
+    aspect-ratio: var(--grid-cols, 4) / var(--grid-rows, 4);
+  }
+
+  @media (max-width: 1180px) {
+    .grid-board {
+      --grid-cell: 38px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid-board {
+      --grid-cell: 32px;
+    }
+  }
+}

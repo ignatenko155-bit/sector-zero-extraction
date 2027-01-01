@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СЕКТОР-0: ЭВАКУАЦИЯ — Питч-документ (One-Pager)</title>
+  <style>
+    /* ==========================================================================
+       SECTOR-0: EXTRACTION — One-Pager / Pitch Document
+       Self-contained, no external dependencies. All CSS inside <style>.
+       ========================================================================== */
+    :root {
+      --bg: #0b0f14;
+      --panel: #161d26;
+      --panel-2: #1c2430;
+      --edge: #294556;
+      --edge-2: #3a5366;
+      --fog: #8198a8;
+      --fog-2: #bccbd7;
+      --text: #e6eef5;
+      --accent: #22c55e;
+      --accent-glow: rgba(34, 197, 94, 0.15);
+      --accent-2: #f59e0b;
+      --danger: #fb6b7a;
+      --ink: #0b0f14;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* --------------------------- Навигация -------------------------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--edge);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      color: var(--text);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .nav-btn.primary:hover {
+      background: #37e077;
+      border-color: #37e077;
+    }
+
+    .nav-btn.print {
+      background: var(--panel-2);
+      border-color: var(--edge-2);
+      color: var(--accent-2);
+    }
+
+    .nav-btn.print:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    /* --------------------------- Шапка -------------------------- */
+    header {
+      padding: 56px 20px 40px;
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      text-shadow: 0 0 30px var(--accent-glow);
+    }
+
+    h1 .en {
+      color: var(--accent-2);
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--fog);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--fog);
+    }
+
+    .meta span {
+      padding: 6px 12px;
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: 8px;
+    }
+
+    /* --------------------------- Секции -------------------------- */
+    section {
+      padding: 48px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section + section {
+      border-top: 1px solid var(--edge);
+    }
+
+    h2 {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    h2 .num {
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    .section-lead {
+      font-size: 16px;
+      color: var(--fog);
+      max-width: 700px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    /* --------------------------- Карточки -------------------------- */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .card:hover {
+      border-color: var(--edge-2);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--fog-2);
+      line-height: 1.55;
+    }
+
+    .card.accent {
+      border-top: 3px solid var(--accent);
+    }
+
+    .card.accent-2 {
+      border-top: 3px solid var(--accent-2);
+    }
+
+    /* Сетка карточек фич */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    /* Core / Meta loop */
+    .loops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .loop-card {
+      padding: 26px 22px;
+    }
+
+    .loop-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .loop-kind {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.8;
+    }
+
+    .loop-kind.core { color: var(--accent); }
+    .loop-kind.meta { color: var(--accent-2); }
+
+    .loop-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--fog-2);
+    }
+
+    .step-num {
+      min-width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--panel-2);
+      border: 1px solid var(--edge);
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .step.accent .step-num { border-color: var(--accent); color: var(--accent); }
+    .step.accent-2 .step-num { border-color: var(--accent-2); color: var(--accent-2); }
+
+    /* --------------------------- Аудитория / референсы -------------------------- */
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .ref-chip {
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* --------------------------- Монетизация -------------------------- */
+    .money-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .price-card {
+      background: var(--panel-2);
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.06);
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0 4px;
+    }
+
+    .price sub {
+      font-size: 13px;
+      color: var(--fog);
+      bottom: -2px;
+    }
+
+    .price-tag {
+      font-size: 12px;
+      color: var(--fog);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      background: var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* --------------------------- Roadmap -------------------------- */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .month-card {
+      background: var(--panel);
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .month-header {
+      padding: 16px 18px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--edge);
+    }
+
+    .month-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .month-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .month-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .month-body p {
+      font-size: 13px;
+      color: var(--fog-2);
+      line-height: 1.5;
+    }
+
+    .artifacts {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--edge);
+      font-size: 12px;
+      color: var(--fog);
+    }
+
+    .artifacts b { color: var(--text); }
+
+    /* --------------------------- Футер -------------------------- */
+    footer {
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 1px solid var(--edge);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    footer p { color: var(--fog); font-size: 13px; margin-bottom: 4px; }
+
+    /* --------------------------- Адаптив -------------------------- */
+    @media (max-width: 1024px) {
+      header { padding: 44px 16px 32px; }
+      section { padding: 40px 16px; }
+      .nav-wrap { justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 28px; }
+      .nav-wrap { gap: 8px; }
+      .nav-btn { padding: 7px 12px; font-size: 12px; }
+      .meta { gap: 8px; }
+      .meta span { font-size: 12px; padding: 5px 10px; }
+      section { padding: 32px 16px; }
+    }
+
+    /* --------------------------- Print -------------------------- */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      nav { display: none !important; }
+      header { padding: 20px 0; text-shadow: none; }
+      h1 { color: #000; text-shadow: none; }
+      .card, .month-card, .loop-card, .price-card, .ref-chip {
+        background: #fff !important;
+        border-color: #ccc !important;
+        color: #000 !important;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .accent, .accent-2 { border-top-color: #000 !important; }
+      .price { color: #000; }
+      .featured-badge { color: #000; background: #eee !important; }
+      .fog, .fog-2 { color: #444 !important; }
+      a { color: #000; text-decoration: none; }
+      section { border-top-color: #ccc; padding: 24px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-wrap">
+      <button class="nav-btn" onclick="location.href='./'">← Открыть прототип игры</button>
+      <button class="nav-btn print" onclick="window.print()">Скачать / Печать PDF</button>
+    </div>
+  </nav>
+
+  <header>
+    <span class="badge">Играбельный браузерный прототип</span>
+    <h1>СЕКТОР-0: <span class="en">ЭВАКУАЦИЯ</span><br/>SECTOR-0: EXTRACTION</h1>
+    <div class="subtitle">Tactical Extraction &amp; Grid-Inventory Roguelite · Web / PC (Steam)</div>
+    <div class="meta">
+      <span>Жанр: Тактический экстракшн + инвентарь-сетка</span>
+      <span>Платформы: Web · PC (Steam)</span>
+      <span>Статус: Прототип на 35–45 минут геймплея</span>
+    </div>
+  </header>
+
+  <!-- 1. Концепция и Hook -->
+  <section>
+    <h2><span class="num">1</span>Концепция и Hook (УТП)</h2>
+    <p class="section-lead">Ощущение напряжения Escape from Tarkov и «рюкзачного тетриса» Backpack Battles в компактном тактическом рогалике. Вы входите в зону, выбираете риск на каждом шагу и решаете — тащить лут в рюкзаке или спасти самое ценное в защищённом подсумке.</p>
+    <div class="features-grid">
+      <div class="card accent">
+        <h3>Пространственные синергии</h3>
+        <p>Калибр патронов рядом со своим оружием, батарея питания рядом с электрошокером «Разряд», аптечка рядом с бинтом — зелёные коннекторы подсвечивают активные пары и дают бонусы к мощи, лечению и щиту.</p>
+      </div>
+      <div class="card accent-2">
+        <h3>Слотовая тактика оружия</h3>
+        <p>Лимит «до 2 основных стволов + 1 пистолет/шокер» в бою. Остальное оружие в рюкзаке — трофей, мощь не прибавляет. Выбираете, с чем идти в зону, а что везти на продажу.</p>
+      </div>
+      <div class="card accent">
+        <h3>Дилемма «Рюкзак vs Подсумок»</h3>
+        <p>Рюкзак сгорает при гибели; содержимое защищённого подсумка спасается. Перед каждым узлом решаете: нести ли аптечки и патроны в подсумке, освобождая место в рюкзаке под лут.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Core Loop / Meta Loop -->
+  <section>
+    <h2><span class="num">2</span>Core Loop и Meta Loop (Игровой цикл)</h2>
+    <p class="section-lead">Прототип занимает 35–45 минут. В полной Steam-версии цикл разворачивается на 15–30+ часов с сюжетом, фракциями и крафтом.</p>
+    <div class="loops-grid">
+      <div class="loop-card card accent">
+        <h3><span class="loop-kind core">Core Loop</span>Один рейд (10–15 мин)</h3>
+        <div class="loop-steps">
+          <div class="step accent"><span class="step-num">1</span><span>Подготовка в убежище — сборка сетки рюкзака, синергии, сохранение выклада.</span></div>
+          <div class="step accent"><span class="step-num">2</span><span>Пошаговый рейд по 7 узлам: разведка, схрон, засада, аномалия, эвакуация. Выбор риска на каждом шаге.</span></div>
+          <div class="step accent"><span class="step-num">3</span><span>Фиксация лута — подсумок спасает ценное при гибели, सफल эвакуация переносит добычу на склад.</span></div>
+        </div>
+      </div>
+      <div class="loop-card card accent-2">
+        <h3><span class="loop-kind meta">Meta Loop</span>Прогрессия между рейдами</h3>
+        <div class="loop-steps">
+          <div class="step accent-2"><span class="step-num">1</span><span>Контракты торговца — включая обязательный вынос редкой добычи с эвакуацией.</span></div>
+          <div class="step accent-2"><span class="step-num">2</span><span>12 модулей убежища — склад 8×8 → 12×10, медблок, рюкзак, подсумок, укрепление.</span></div>
+          <div class="step accent-2"><span class="step-num">3</span><span>Открытие зон Тира 1–4 и штурм босса «Протокол «Цербер»» за Чёрный ящик «Сектор-0».</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Аудитория и референсы -->
+  <section>
+    <h2><span class="num">3</span>Целевая аудитория и референсы (Market Fit)</h2>
+    <p class="section-lead">Игра пересекает аудитории четырех хитов, что даёт высокую реиграбельность и стриминговый потенциал.</p>
+    <div class="refs-grid">
+      <div class="ref-chip">Escape from Tarkov — риск-реワード, потеря лута при смерти</div>
+      <div class="ref-chip">Backpack Battles — сеточный инвентарь, повороты, тетрис</div>
+      <div class="ref-chip">ZERO Sievert — топ-down экстракшн в браузере/ПК</div>
+      <div class="ref-chip">Inscryption — компактный рогалик с сильными механиками</div>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3>Почему это зайдёт</h3>
+      <p>Низкий порог входа (браузер, клик и.play), понятная кнопка «эвакуироваться» и решающий момент «смогу ли вынести лут с 10 HP без патронов?» — идеально для стримов и роликов в соцсетях.</p>
+    </div>
+  </section>
+
+  <!-- 4. Монетизация -->
+  <section>
+    <h2><span class="num">4</span>Монетизация и коммерческий потенциал (Steam)</h2>
+    <p class="section-lead">Прозрачная премиум-модель без pay-to-win. Все игровые преимущества получаются только в рейдах и контрактах.</p>
+    <div class="money-grid">
+      <div class="price-card featured">
+        <span class="featured-badge">Базовый релиз</span>
+        <div class="price">$9.99<br/><sub>390–550 ₽</sub></div>
+        <span class="price-tag">Региональная цена Steam</span>
+        <p style="font-size:13px; color:var(--fog); margin-top:12px;">Полный доступ к кампании, всем 4 секторам и 12 контрактам без внутренних покупок.</p>
+      </div>
+      <div class="price-card">
+        <h3>Косметика</h3>
+        <p style="font-size:13px; color:var(--fog); margin-top:10px;">Наборы оформления убежища, скины оружия и экипировки — только внешний вид, без влияния на баланс.</p>
+      </div>
+      <div class="price-card">
+        <h3>Контент-DLC</h3>
+        <p style="font-size:13px; color:var(--fog); margin-top:10px;">Новые сектора, контракты и боссы после релиза — расширение вселенной «Сектора-0».</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <h3>Цикл доработки</h3>
+      <p>Регулярные обновления по фидбэку комьюнити через Steam Playtest и участие в Steam Next Fest. Баланс подправляется по метрикам винрейта и длительности сессий.</p>
+    </div>
+  </section>
+
+  <!-- 5. Roadmap -->
+  <section>
+    <h2><span class="num">5</span>Roadmap разработки полной версии (6 месяцев)</h2>
+    <p class="section-lead">Переход от браузерного прототипа к полноценной Steam-игре с сюжетом, артом и интеграцией Steamworks.</p>
+    <div class="timeline-grid">
+      <div class="month-card">
+        <div class="month-header">
+          <span class="month-tag">Месяц 1</span>
+          <span class="month-title">Pre-Production &amp; Core Architecture</span>
+        </div>
+        <div class="month-body">
+          <p>Перенос прототипа на десктопную Steam-сборку (Tauri/Electron или Godot/Unity под пайплайн студии). Сиды генерации рейдов, база предметов расширена до 80+ и 12 уникальных синергий. Телеметрия баланса.</p>
+          <div class="artifacts"><b>Артефакты:</b> Steam-сборка, 80+ предметов, телеметрия</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-header">
+          <span class="month-tag">Месяц 2</span>
+          <span class="month-title">Combat Depth &amp; AI Enemies</span>
+        </div>
+        <div class="month-body">
+          <p>Тактические модификаторы врагов и 4 уникальных босса секторов. Статусные эффекты: кровотечение, радиация, ЭМИ-перегрузка. Модули оружия и тактические расходники.</p>
+          <div class="artifacts"><b>Артефакты:</b> 4 босса, статусы, модули оружия</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-header">
+          <span class="month-tag">Месяц 3</span>
+          <span class="month-title">Meta-Progression &amp; Narrative</span>
+        </div>
+        <div class="month-body">
+          <p>Сюжетная кампания на 4 акта («Тайна Сектора-0»). 3 фракции торговцев с репутацией и ветвящимися контрактами. Убежище расширено до 24 апгрейдов. Крафт на верстаке.</p>
+          <div class="artifacts"><b>Артефакты:</b> кампания 4 акта, 3 фракции, 24 апгрейда</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-header">
+          <span class="month-tag">Месяц 4</span>
+          <span class="month-title">Art, Audio &amp; Steamworks</span>
+        </div>
+        <div class="month-body">
+          <p>Авторский 2D-арт и шейдеры освещения. Полноценный саундтрек и SFX. Интеграция Steamworks SDK: Achievements, Cloud, Leaderboards, Rich Presence. Локализация RU / EN / ZH.</p>
+          <div class="artifacts"><b>Артефакты:</b> арт, саундтрек, Steamworks, 3 языка</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-header">
+          <span class="month-tag">Месяц 5</span>
+          <span class="month-title">Closed Playtest &amp; Steam Next Fest</span>
+        </div>
+        <div class="month-body">
+          <p>Закрытый плейтест, балансировка экономики по метрикам винрейта и времени сессий. Выпуск бесплатной демоверсии, участие в Steam Next Fest, набор вишлистов.</p>
+          <div class="artifacts"><b>Артефакты:</b> демоверсия, Next Fest, вишлисты</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-header">
+          <span class="month-tag">Месяц 6</span>
+          <span class="month-title">Polish, Release &amp; Post-Launch</span>
+        </div>
+        <div class="month-body">
+          <p>Финальная полировка UI/UX, поддержка Steam Deck и геймпадов. Релиз в Steam (v1.0). План патчей первого месяца на основе отзывов игроков.</p>
+          <div class="artifacts"><b>Артефакты:</b> релиз v1.0, Steam Deck, патчи</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>СЕКТОР-0: ЭВАКУАЦИЯ (SECTOR-0: EXTRACTION) — прототип для GamesUp42</p>
+    <p style="font-size:12px; color:var(--fog);">Стек: Vite 8 · React 19 · TypeScript · Tailwind CSS · Web Audio API</p>
+  </footer>
+
+</body>
+</html>
